@@ -85,3 +85,8 @@ jobs:
         with:
           name: trivy-report
           path: trivy-report.json
+
+      # Push Docker image to Docker Hub
+      - name: Push Docker image
+        if: success() && github.event_name == 'push' && github.ref == 'refs/heads/main'
+        run: docker push $DOCKER_IMAGE_NAME
